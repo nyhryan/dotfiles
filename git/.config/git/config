@@ -1,72 +1,94 @@
 [user]
-	name = nyhryan
-	email = nyhryan99102@gmail.com
-	signingkey = ~/.ssh/id_ed25519.pub
-
-[commit]
-	template = ~/.config/git/template
-	gpgsign = true
+    name = nyhryan
+    email = nyhryan99102@gmail.com
+    signingKey = ~/.ssh/id_ed25519.pub
 
 [core]
-	# Windows = true
-	# autocrlf = true
-
-	# Mac/Unix = input
-	autocrlf = input
-
-	compression = 9
-	whitespace = error
-[gpg]
-	format = ssh
+    autocrlf = input
+    quotePath = false
 
 [init]
-	defaultBranch = main
+    defaultBranch = main
+
+[commit]
+    template = ~/.config/git/template
+    gpgSign = true
+    verbose = true
+
+[gpg]
+    format = ssh
 
 [status]
-	showStash = true
+    showStash = true
 
 [diff]
-	renames = copies
+    algorithm = histogram
+    colorMoved = default
+    renames = true
 
-[push]
-	autoSetupRemote = true
-	default = current
-	followTags = true
-	gpgSign = false
+[merge]
+    ff = true
+    conflictStyle = zdiff3
 
 [pull]
-	default = current
-	rebase = true
+    rebase = false
+    ff = true
 
-[tag]
-	gpgSign = true
-
-[rebase]
-	autoStash = true
-	missingCommitsCheck = warn
-
-[log]
-	abbrevCommit = true
-	graphColors = blue,yellow,cyan,magenta,green,red
-
-[branch]
-	sort = -committerdate
-
-[tag]
-	sort = -taggerdate
+[push]
+    default = simple
+    autoSetupRemote = true
+    useForceIfIncludes = true
 
 [fetch]
-	prune = true
+    prune = true
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+    missingCommitsCheck = error
+
+[rerere]
+    enabled = true
+    autoUpdate = false
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    gpgSign = true
+    sort = -version:refname
+
+[log]
+    abbrevCommit = true
+    graphColors = blue,yellow,cyan,magenta,green,red
+
+[column]
+    ui = auto
+
+[help]
+    autocorrect = prompt
 
 [color "decorate"]
-	HEAD = red
-	branch = blue
-	tag = yellow
-	remoteBranch = magenta
+    HEAD = red
+    branch = blue
+    tag = yellow
+    remoteBranch = magenta
 
 [color "branch"]
-	current = magenta
-	local = default
-	remote = yellow
-	upstream = green
-	plain = blue
+    current = magenta
+    local = default
+    remote = yellow
+    upstream = green
+    plain = blue
+
+[alias]
+    st = status --short --branch
+    lg = log --graph --oneline --decorate --all
+    last = log -1 HEAD --stat
+    staged = diff --cached
+    unstage = restore --staged
+    branches = branch -vv
+    tags = tag --list
+    graph = log --graph --oneline --decorate
+    incoming = log --oneline HEAD..@{upstream}
+    outgoing = log --oneline @{upstream}..HEAD
