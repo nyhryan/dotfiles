@@ -7,6 +7,12 @@
     autocrlf = input
     quotePath = false
 
+    # Windows
+    editor = edit.exe
+    
+    # macOS
+    # editor = vim
+
 [init]
     defaultBranch = main
 
